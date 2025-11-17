@@ -1,0 +1,618 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1a1a1a;
+}
+
+/* Simulazione schermo 5.7" - ratio tipico 18:9 */
+.device {
+  width: 360px;
+  height: 720px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* Barra superiore stile Android */
+.status-bar {
+  height: 28px;
+  background: #2c2c2c;
+  border-bottom: 1px solid #444;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  color: #fff;
+}
+
+.status-icons {
+  display: flex;
+  gap: 6px;
+  font-size: 8px;
+}
+
+.time {
+  font-size: 8px;
+  font-weight: 500;
+}
+
+/* Area principale */
+.main-content {
+  height: calc(100% - 28px);
+  background: #fff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra del titolo */
+.title-bar {
+  background: #fff;
+  border-bottom: 2px solid #000;
+  padding: 20px 0;
+  text-align: center;
+  position: relative;
+}
+
+.back-button {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #000;
+  cursor: pointer;
+  padding: 5px 10px;
+  line-height: 1;
+  transition: opacity 0.2s;
+}
+
+.back-button:hover {
+  opacity: 0.6;
+}
+
+.back-button:active {
+  opacity: 0.4;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0;
+  color: #000;
+}
+
+/* Griglia categorie */
+.categories-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+}
+
+.category-box {
+  background: #fff;
+  border: 1px solid #000;
+  border-top: none;
+  border-left: none;
+  font-size: 18px;
+  font-weight: 400;
+  color: #000;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.2s;
+  padding: 20px;
+}
+
+.category-box:nth-child(odd) {
+  border-left: 1px solid #000;
+}
+
+.category-box:hover {
+  background: #f0f0f0;
+}
+
+.category-box:active {
+  background: #e0e0e0;
+}
+
+.category-box.featured {
+  grid-column: 1 / -1;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.category-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.category-box.featured .category-icon {
+  font-size: 40px;
+}
+
+.category-name {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Lista prodotti */
+.products-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.products-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-content: start;
+}
+
+.product-item {
+  background: #fff;
+  border: 1px solid #000;
+  border-top: none;
+  border-left: none;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  min-height: 150px;
+  gap: 20px;
+}
+
+.product-item:nth-child(odd) {
+  border-left: 1px solid #000;
+}
+
+.product-item:hover {
+  background: #f0f0f0;
+}
+
+.product-item:active {
+  background: #e0e0e0;
+}
+
+.product-icon {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.product-name {
+  font-size: 20px;
+  color: #000;
+  font-weight: 400;
+  text-align: center;
+}
+
+.product-price {
+  font-size: 16px;
+  color: #000;
+  font-weight: 500;
+  background: #fff;
+  border: 2px solid #000;
+  padding: 6px 14px;
+  border-radius: 4px;
+}
+
+/* Pagina customizzazione */
+.customize-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+/* Card prodotto */
+.product-card {
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.product-card-image {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+}
+
+.coffee-illustration {
+  font-size: 60px;
+  line-height: 1;
+}
+
+.product-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-card-name {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0;
+  color: #000;
+}
+
+.product-card-price {
+  font-size: 16px;
+  font-weight: 500;
+  background: #fff;
+  border: 2px solid #000;
+  padding: 6px 14px;
+  border-radius: 4px;
+}
+
+/* Info credito */
+.credit-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: #f5f5f5;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+}
+
+.credit-label {
+  font-size: 16px;
+  font-weight: 400;
+  color: #666;
+}
+
+.credit-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000;
+}
+
+.credit-info.insufficient {
+  background: #ffe5e5;
+  border-color: #ff4444;
+}
+
+.credit-info.insufficient .credit-value {
+  color: #ff4444;
+}
+
+/* Opzioni customizzazione */
+.customize-options {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.option-label {
+  font-size: 18px;
+  font-weight: 400;
+  margin: 0;
+  text-align: center;
+  color: #000;
+}
+
+/* Bottoni size */
+.size-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.size-btn {
+  background: #fff;
+  border: 2px solid #000;
+  padding: 12px 8px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #000;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.size-btn:hover {
+  background: #f0f0f0;
+}
+
+.size-btn.active {
+  background: #000;
+  color: #fff;
+}
+
+/* Slider zucchero */
+.sugar-slider-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border: 2px solid #000;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.sugar-control {
+  background: none;
+  border: 2px solid #000;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 24px;
+  color: #000;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.sugar-control:hover {
+  background: #f0f0f0;
+}
+
+.sugar-control:active {
+  background: #e0e0e0;
+}
+
+.sugar-slider {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sugar-track {
+  height: 8px;
+  background: #ddd;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sugar-fill {
+  height: 100%;
+  background: #000;
+  border-radius: 4px;
+  transition: width 0.3s;
+  width: 0%;
+}
+
+.sugar-steps {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 5px;
+}
+
+.sugar-step {
+  font-size: 11px;
+  color: #999;
+  font-weight: 400;
+  transition: color 0.3s;
+}
+
+.sugar-step.active {
+  color: #000;
+  font-weight: 500;
+}
+
+/* Pulsante dispense */
+.dispense-button {
+  background: #d0d0d0;
+  border: 2px solid #000;
+  padding: 18px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  cursor: not-allowed;
+  border-radius: 8px;
+  transition: all 0.2s;
+  margin-top: auto;
+}
+
+.dispense-button.enabled {
+  background: #000;
+  cursor: pointer;
+}
+
+.dispense-button.enabled:hover {
+  background: #333;
+}
+
+.dispense-button.enabled:active {
+  background: #555;
+}
+
+/* Pagina erogazione */
+.dispensing-view {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.dispensing-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+}
+
+.dispensing-title {
+  font-size: 28px;
+  font-weight: 400;
+  margin: 0;
+  color: #000;
+}
+
+.cup-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cup {
+  font-size: 120px;
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.cup-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0%;
+  background: rgba(139, 69, 19, 0.6);
+  z-index: 1;
+  transition: height 0.3s ease;
+  border-radius: 0 0 8px 8px;
+}
+
+.dispensing-message {
+  font-size: 18px;
+  color: #666;
+  margin: 0;
+}
+
+.stop-button {
+  background: #ff4444;
+  border: 2px solid #000;
+  padding: 18px 40px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.stop-button:hover {
+  background: #ff2222;
+}
+
+.stop-button:active {
+  background: #dd0000;
+}
+
+.stop-button.blinking {
+  animation: blink 0.3s ease-in-out 3;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Pagina completamento */
+.completion-view {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.completion-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+}
+
+.completion-cup {
+  font-size: 100px;
+  line-height: 1;
+}
+
+.completion-title {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0;
+  color: #000;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.change-message {
+  background: #fff3cd;
+  border: 2px solid #000;
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #000;
+  text-align: center;
+}
+
+.change-message strong {
+  font-weight: 600;
+  color: #ff6b00;
+}
+
+.home-button {
+  background: #000;
+  border: 2px solid #000;
+  padding: 18px 40px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+  margin-top: 10px;
+}
+
+.home-button:hover {
+  background: #333;
+}
+
+.home-button:active {
+  background: #555;
+}

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Coffee Machine - Concept 1</title>
+    <link rel="stylesheet" href="controls.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Controlli navigazione e test -->
+    <div class="controls-container">
+      <nav class="concept-nav">
+        <div class="concept-nav-title">CONCEPTS</div>
+        <a href="index.html" class="concept-btn active">Concept 1</a>
+        <a href="index2.html" class="concept-btn">Concept 2</a>
+        <a href="index3.html" class="concept-btn">Concept 3</a>
+      </nav>
+
+      <a href="reasoning.html" class="reasoning-btn">📝 Notes</a>
+
+      <button class="test-credit-btn" id="testCreditBtn">+0.50€</button>
+    </div>
+
+    <div class="device">
+      <!-- Barra superiore Android-style -->
+      <div class="status-bar">
+        <div class="status-icons">
+          <span>📶</span>
+          <span>📡</span>
+          <span>🔋</span>
+        </div>
+        <div class="time">14:32</div>
+      </div>
+
+      <!-- Area principale -->
+      <div class="main-content">
+        <!-- Barra del titolo -->
+        <div class="title-bar">
+          <button
+            class="back-button"
+            id="backButton"
+            style="display: none"
+          >
+            ←
+          </button>
+          <h1 class="page-title">Select a category</h1>
+        </div>
+
+        <!-- Griglia di categorie -->
+        <div class="categories-grid" id="categoriesView">
+          <button class="category-box" data-category="latte">
+            <span class="category-icon">🥛</span>
+            <span class="category-name">Latte</span>
+          </button>
+          <button class="category-box" data-category="choco">
+            <span class="category-icon">🍫</span>
+            <span class="category-name">Choco</span>
+          </button>
+          <button class="category-box featured" data-category="coffee">
+            <span class="category-icon">☕</span>
+            <span class="category-name">Coffee</span>
+          </button>
+          <button class="category-box" data-category="acqua">
+            <span class="category-icon">💧</span>
+            <span class="category-name">Acqua</span>
+          </button>
+          <button class="category-box" data-category="tea">
+            <span class="category-icon">🍵</span>
+            <span class="category-name">Tea</span>
+          </button>
+        </div>
+
+        <!-- Lista prodotti (nascosta inizialmente) -->
+        <div class="products-list" id="productsView" style="display: none">
+          <div class="products-scroll">
+            <button
+              class="product-item"
+              data-product="Espresso"
+              data-price="€1.00"
+            >
+              <span class="product-icon">☕</span>
+              <span class="product-name">Espresso</span>
+              <span class="product-price">€1.00</span>
+            </button>
+            <button
+              class="product-item"
+              data-product="Macchiato"
+              data-price="€1.00"
+            >
+              <span class="product-icon">☕</span>
+              <span class="product-name">Macchiato</span>
+              <span class="product-price">€1.00</span>
+            </button>
+            <button
+              class="product-item"
+              data-product="Americano"
+              data-price="€1.00"
+            >
+              <span class="product-icon">☕</span>
+              <span class="product-name">Americano</span>
+              <span class="product-price">€1.00</span>
+            </button>
+            <button
+              class="product-item"
+              data-product="Ristretto"
+              data-price="€1.50"
+            >
+              <span class="product-icon">☕</span>
+              <span class="product-name">Ristretto</span>
+              <span class="product-price">€1.50</span>
+            </button>
+            <button
+              class="product-item"
+              data-product="Lungo"
+              data-price="€1.20"
+            >
+              <span class="product-icon">☕</span>
+              <span class="product-name">Lungo</span>
+              <span class="product-price">€1.20</span>
+            </button>
+            <button
+              class="product-item"
+              data-product="Doppio"
+              data-price="€1.80"
+            >
+              <span class="product-icon">☕</span>
+              <span class="product-name">Doppio</span>
+              <span class="product-price">€1.80</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pagina customizzazione (nascosta inizialmente) -->
+        <div
+          class="customize-view"
+          id="customizeView"
+          style="display: none"
+        >
+          <!-- Card prodotto selezionato -->
+          <div class="product-card">
+            <div class="product-card-image">
+              <!-- Placeholder per l'illustrazione del caffè -->
+              <div class="coffee-illustration">☕</div>
+            </div>
+            <div class="product-card-content">
+              <h2 class="product-card-name" id="selectedProductName">
+                Espresso
+              </h2>
+              <span class="product-card-price" id="selectedProductPrice"
+                >€1.00</span
+              >
+            </div>
+          </div>
+
+          <!-- Info credito -->
+          <div class="credit-info">
+            <span class="credit-label">Credit:</span>
+            <span class="credit-value" id="creditValue">0/1€</span>
+          </div>
+
+          <!-- Opzioni customizzazione -->
+          <div class="customize-options">
+            <!-- Selezione Size -->
+            <div class="option-group">
+              <h3 class="option-label">Size</h3>
+              <div class="size-buttons">
+                <button class="size-btn active" data-size="small">
+                  Small
+                </button>
+                <button class="size-btn" data-size="medium">Medium</button>
+                <button class="size-btn" data-size="large">Large</button>
+                <button class="size-btn" data-size="xlarge">XLarge</button>
+              </div>
+            </div>
+
+            <!-- Slider zucchero -->
+            <div class="option-group">
+              <h3 class="option-label">Sugar</h3>
+              <div class="sugar-slider-container">
+                <button class="sugar-control" id="sugarMinus">-</button>
+                <div class="sugar-slider">
+                  <div class="sugar-track">
+                    <div class="sugar-fill" id="sugarFill"></div>
+                  </div>
+                  <div class="sugar-steps">
+                    <div class="sugar-step active" data-level="0">[]</div>
+                    <div class="sugar-step" data-level="1">[][]</div>
+                    <div class="sugar-step" data-level="2">[][][]</div>
+                    <div class="sugar-step" data-level="3">[][][][]</div>
+                  </div>
+                </div>
+                <button class="sugar-control" id="sugarPlus">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pulsante conferma -->
+          <button class="dispense-button" id="dispenseButton">
+            Start dispensing
+          </button>
+        </div>
+
+        <!-- Pagina erogazione (nascosta inizialmente) -->
+        <div
+          class="dispensing-view"
+          id="dispensingView"
+          style="display: none"
+        >
+          <div class="dispensing-container">
+            <h2 class="dispensing-title">Dispensing...</h2>
+
+            <!-- Tazzina che si riempie -->
+            <div class="cup-container">
+              <div class="cup">☕</div>
+              <div class="cup-fill" id="cupFill"></div>
+            </div>
+
+            <p class="dispensing-message">Please wait</p>
+
+            <!-- Bottone stop -->
+            <button class="stop-button" id="stopButton">Stop</button>
+          </div>
+        </div>
+
+        <!-- Pagina conferma (nascosta inizialmente) -->
+        <div
+          class="completion-view"
+          id="completionView"
+          style="display: none"
+        >
+          <div class="completion-container">
+            <!-- Tazzina piena -->
+            <div class="completion-cup">☕</div>
+
+            <h2 class="completion-title">
+              The coffee is ready to be enjoyed
+            </h2>
+
+            <!-- Messaggio resto (nascosto se non c'è resto) -->
+            <div
+              class="change-message"
+              id="changeMessage"
+              style="display: none"
+            >
+              <span
+                >💰 Don't forget the rest:
+                <strong id="changeAmount">€0.00</strong></span
+              >
+            </div>
+
+            <!-- Bottone home -->
+            <button class="home-button" id="homeButton">
+              Back to Home
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

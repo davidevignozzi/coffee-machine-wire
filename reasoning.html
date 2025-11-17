@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Coffee Machine - Reasoning & Notes</title>
+    <link rel="stylesheet" href="reasoning.css" />
+  </head>
+  <body>
+    <!-- Controlli navigazione -->
+    <div class="controls-container">
+      <nav class="concept-nav" aria-label="Concept navigation">
+        <div class="concept-nav-title">CONCEPTS</div>
+        <a href="index.html" class="concept-btn">Concept 1</a>
+        <a href="index2.html" class="concept-btn">Concept 2</a>
+        <a href="index3.html" class="concept-btn">Concept 3</a>
+      </nav>
+
+      <a
+        href="reasoning.html"
+        class="reasoning-btn active"
+        aria-current="page"
+        >📝 Notes</a
+      >
+    </div>
+
+    <main class="reasoning-container">
+      <header class="reasoning-header">
+        <h1>Coffee Machine Wireframe</h1>
+        <p class="subtitle">Design Reasoning & Project Notes</p>
+      </header>
+
+      <article>
+        <section class="process-section">
+          <h2>Riguardo al progettare wireframe con claude code</h2>
+
+          <div class="subsection">
+            <h3>Ci sono pro e contro</h3>
+            <p>
+              sicuramente di pro c'è che si vedono le interazioni! Non ho
+              fatto tutto con AI, sono passato da Excalidraw ma non mi sono
+              minimamente reso conto di alcune cose finchè non le ho viste
+              in movimento.
+            </p>
+
+            <figure>
+              <img
+                src="image 1.png"
+                alt="Screenshot of interactive wireframe"
+              />
+            </figure>
+
+            <p>
+              Ad esempio il tasto stop che lampeggia per far capire
+              all'utente che "sta succedendo qualcosa"
+            </p>
+          </div>
+
+          <div class="subsection">
+            <h3>Per quanto riguarda le iterazioni</h3>
+            <p>
+              è molto più facile editare la pagina HTML rispetto al
+              duplicarla, certo se ci fosse git tutto risolto, io in un
+              progetto come questo non l'ho usato, altrimenti si poteva
+              creare un branch per ogni concept e avere lo storico
+              "ordinato"
+            </p>
+            <p>
+              Ho fatto degli screenshot nel momento in cui ho capito che
+              stavo perdendo il processo iterativo.
+            </p>
+            <p>
+              Comunque sotto questo punto di vista preferisco Excalidraw.
+            </p>
+
+            <figure>
+              <img
+                src="image 2.png"
+                alt="Screenshots of iteration process"
+              />
+            </figure>
+          </div>
+        </section>
+
+        <hr />
+
+        <section class="concept-section">
+          <h2>Concept 1</h2>
+
+          <div class="concept-content">
+            <p>
+              Secondo me è il più chiaro. Lo stesso che avevo nella
+              macchinetta dell'università e con i quali mi sono fatto un
+              milione di caffè. Difficilmente si sbaglia.
+            </p>
+
+            <p class="flow-diagram">
+              Cluster → Prodotto → Customizzazione → Erogazione
+            </p>
+
+            <div class="pros-cons">
+              <p>
+                <strong>Pro:</strong> Estrema chiarezza, se sbaglio torno
+                indietro se no proseguo
+              </p>
+              <p><strong>Contro:</strong> Tanta navigazione</p>
+            </div>
+
+            <p class="note">
+              <strong>PS</strong>
+              era come nell'immagine di sotto ma dopo che a lezione Luca ha
+              detto "il 90% sceglie cluster caffè" ho copiato il suo layout
+              😅
+            </p>
+
+            <figure>
+              <img src="image 3.png" alt="Concept 1 wireframe sketch" />
+            </figure>
+          </div>
+        </section>
+
+        <section class="concept-section">
+          <h2>Concept 2</h2>
+
+          <div class="concept-content">
+            <figure>
+              <img src="image 4.png" alt="Concept 2 Excalidraw sketch" />
+            </figure>
+
+            <p>
+              Anche qui ho barato, avevo un concept in testa ed è stato più
+              facile sketcharlo al volo su Excalidraw piuttosto che dare
+              indicazioni ad AI.
+            </p>
+
+            <p>
+              In questo concept avevo una sfida ben definita con me stesso:
+              <strong>eliminare la navigation</strong>. Non mi viene in
+              mente un modo migliore per farlo. Cioè:
+            </p>
+
+            <p class="flow-diagram">
+              <strong>
+                Possibilità di selezione del cluster → Selezione prodotto →
+                Customizzazione del prodotto → Erogazione
+              </strong>
+            </p>
+
+            <p>
+              Fino all'erogazione sono in una pagina. L'esplosione del
+              singolo prodotto è il modo più semplice che mi è venuto in
+              mente.
+            </p>
+          </div>
+        </section>
+
+        <section class="concept-section">
+          <h2>Concept 3</h2>
+
+          <div class="concept-content">
+            <p>
+              Ho provato sta volta a farlo senza sketchare niente. Non è
+              stata un'esperienza piacevole. Io e Claude abbiamo litigato.
+              Sarei stato MOLTO MOLTO MOLTO più veloce se avessi fatto il
+              tutto su excalidraw
+            </p>
+
+            <p>
+              Stronzate a parte questo voleva essere un'iterazione del
+              primo design con un solo posto per i messaggi (select a
+              product + back + prezzo) ma non mi sembra così navigabile.
+            </p>
+          </div>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>

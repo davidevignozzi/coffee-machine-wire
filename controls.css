@@ -1,0 +1,120 @@
+/* ========== CONTROLLI ESTERNI CONDIVISI ========== */
+
+/* Layout comune per tutti i concept */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+}
+
+.controls-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  z-index: 9999;
+}
+
+.concept-nav {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  padding: 12px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.concept-nav-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  margin-right: 5px;
+}
+
+.concept-btn {
+  padding: 8px 18px;
+  background: white;
+  border: 2px solid #000;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #000;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  text-decoration: none;
+}
+
+.concept-btn:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.concept-btn:active {
+  transform: translateY(0);
+}
+
+.concept-btn.active {
+  background: #000;
+  color: white;
+}
+
+.reasoning-btn {
+  padding: 8px 18px;
+  background: white;
+  border: 2px solid #000;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #000;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s;
+  text-decoration: none;
+  text-align: center;
+}
+
+.reasoning-btn:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.test-credit-btn {
+  width: 50px;
+  height: 50px;
+  background: #4caf50;
+  color: white;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.test-credit-btn:hover {
+  background: #45a049;
+  transform: scale(1.1);
+}
+
+.test-credit-btn:active {
+  transform: scale(0.95);
+}
