@@ -404,7 +404,7 @@ body {
 .option-group {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
 }
 
 .option-label {
@@ -456,19 +456,22 @@ body {
 /* Slider zucchero */
 .sugar-slider-container {
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.sugar-track-row {
+  display: flex;
   align-items: center;
   gap: 10px;
-  padding: 14px;
-  border: 1.5px solid #d0c4b4;
-  border-radius: 12px;
-  background: var(--bg-cream);
 }
 
 .sugar-control {
   background: none;
   border: 1.5px solid var(--text-dark);
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   font-size: 20px;
   color: var(--text-dark);
@@ -490,14 +493,8 @@ body {
   background: #e5d9cb;
 }
 
-.sugar-slider {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
 .sugar-track {
+  flex: 1;
   height: 6px;
   background: #d9cfc0;
   border-radius: 3px;
@@ -507,7 +504,7 @@ body {
 
 .sugar-fill {
   height: 100%;
-  background: var(--gold);
+  background: var(--gold-dark);
   border-radius: 3px;
   transition: width 0.3s;
   width: 0%;
@@ -516,14 +513,16 @@ body {
 .sugar-steps {
   display: flex;
   justify-content: space-between;
-  padding: 0 5px;
+  /* 32px button + 10px gap = 42px offset per lato */
+  padding: 0 42px;
 }
 
 .sugar-step {
-  font-size: 10px;
   color: #b0a090;
   font-weight: 500;
   transition: color 0.3s;
+  display: flex;
+  align-items: center;
 }
 
 .sugar-step.active {

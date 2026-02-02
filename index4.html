@@ -128,19 +128,19 @@
             <div class="option-group">
               <h3 class="option-label">Sugar</h3>
               <div class="sugar-slider-container">
-                <button class="sugar-control" id="sugarMinus">-</button>
-                <div class="sugar-slider">
+                <div class="sugar-track-row">
+                  <button class="sugar-control" id="sugarMinus">-</button>
                   <div class="sugar-track">
                     <div class="sugar-fill" id="sugarFill"></div>
                   </div>
-                  <div class="sugar-steps">
-                    <div class="sugar-step active" data-level="0">[]</div>
-                    <div class="sugar-step" data-level="1">[][]</div>
-                    <div class="sugar-step" data-level="2">[][][]</div>
-                    <div class="sugar-step" data-level="3">[][][][]</div>
-                  </div>
+                  <button class="sugar-control" id="sugarPlus">+</button>
                 </div>
-                <button class="sugar-control" id="sugarPlus">+</button>
+                <div class="sugar-steps">
+                  <div class="sugar-step active" data-level="0"><svg width="16" height="16" viewBox="0 0 20 20" fill="none"><line x1="4" y1="16" x2="16" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="4" y1="4" x2="16" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+                  <div class="sugar-step" data-level="1"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/></svg></div>
+                  <div class="sugar-step" data-level="2"><svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="15" y="1" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/></svg></div>
+                  <div class="sugar-step" data-level="3"><svg width="40" height="12" viewBox="0 0 40 12" fill="none"><rect x="1" y="1" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="15" y="1" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="29" y="1" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/></svg></div>
+                </div>
               </div>
             </div>
           </div>
