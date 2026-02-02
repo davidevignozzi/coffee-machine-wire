@@ -1,3 +1,45 @@
+// Dati prodotti per categoria
+const productsByCategory = {
+  coffee: [
+    { name: "Espresso", price: 1.0, icon: "☕" },
+    { name: "Macchiato", price: 1.0, icon: "☕" },
+    { name: "Americano", price: 1.0, icon: "☕" },
+    { name: "Ristretto", price: 1.5, icon: "☕" },
+    { name: "Lungo", price: 1.2, icon: "☕" },
+    { name: "Doppio", price: 1.8, icon: "☕" },
+    { name: "Cappuccino", price: 1.5, icon: "☕" },
+    { name: "Mocha", price: 2.0, icon: "☕" },
+  ],
+  latte: [
+    { name: "Latte Macchiato", price: 1.6, icon: "🥛" },
+    { name: "Flat White", price: 1.7, icon: "🥛" },
+    { name: "Caffè Latte", price: 1.5, icon: "🥛" },
+  ],
+  choco: [
+    { name: "Hot Chocolate", price: 1.8, icon: "🍫" },
+    { name: "White Chocolate", price: 1.9, icon: "🍫" },
+  ],
+  tea: [
+    { name: "Green Tea", price: 1.0, icon: "🍵" },
+    { name: "Black Tea", price: 1.0, icon: "🍵" },
+    { name: "Chamomile", price: 1.2, icon: "🍵" },
+    { name: "Earl Grey", price: 1.2, icon: "🍵" },
+  ],
+  acqua: [
+    { name: "Still Water", price: 0.5, icon: "💧" },
+    { name: "Sparkling Water", price: 0.6, icon: "💧" },
+  ],
+};
+
+// Nomi categorie per il titolo
+const categoryNames = {
+  coffee: "Coffee",
+  latte: "Latte",
+  choco: "Choco",
+  tea: "Tea",
+  acqua: "Acqua",
+};
+
 // Aggiorna l'orario nella status bar
 function updateTime() {
   const timeElement = document.querySelector('.time');
@@ -15,11 +57,14 @@ setInterval(updateTime, 60000);
 const categoriesView = document.getElementById('categoriesView');
 const productsView = document.getElementById('productsView');
 const customizeView = document.getElementById('customizeView');
+const productsScroll = document.getElementById('productsScroll');
 const pageTitle = document.querySelector('.page-title');
 const backButton = document.getElementById('backButton');
 const categoryButtons = document.querySelectorAll('.category-box');
 
 let currentView = 'categories';
+let currentCategory = null;
+let currentProductIcon = '☕';
 
 categoryButtons.forEach(button => {
   button.addEventListener('click', () => {
@@ -33,25 +78,39 @@ backButton.addEventListener('click', () => {
   if (currentView === 'products') {
     showCategories();
   } else if (currentView === 'customize') {
-    showProducts();
+    showProducts(currentCategory);
   }
 });
 
-// Click sui prodotti -> vai alla customizzazione
-const productItems = document.querySelectorAll('.product-item');
-productItems.forEach(item => {
-  item.addEventListener('click', () => {
-    const productName = item.dataset.product;
-    const productPrice = item.dataset.price;
-    showCustomize(productName, productPrice);
-  });
-});
-
 function showProducts(category) {
+  currentCategory = category;
+
+  // Genera i prodotti dinamicamente
+  const products = productsByCategory[category];
+  productsScroll.innerHTML = '';
+
+  products.forEach(product => {
+    const btn = document.createElement('button');
+    btn.className = 'product-item';
+    btn.dataset.product = product.name;
+    btn.dataset.price = `€${product.price.toFixed(2)}`;
+    btn.dataset.icon = product.icon;
+    btn.innerHTML = `
+      <span class="product-icon">${product.icon}</span>
+      <span class="product-name">${product.name}</span>
+      <span class="product-price">€${product.price.toFixed(2)}</span>
+    `;
+    btn.addEventListener('click', () => {
+      currentProductIcon = product.icon;
+      showCustomize(product.name, `€${product.price.toFixed(2)}`, product.icon);
+    });
+    productsScroll.appendChild(btn);
+  });
+
   categoriesView.style.display = 'none';
   productsView.style.display = 'flex';
   customizeView.style.display = 'none';
-  pageTitle.textContent = 'Select a product';
+  pageTitle.textContent = `Select a ${categoryNames[category].toLowerCase()}`;
   backButton.style.display = 'block';
   currentView = 'products';
 }
@@ -65,10 +124,11 @@ function showCategories() {
   pageTitle.textContent = 'Select a category';
   backButton.style.display = 'none';
   currentView = 'categories';
+  currentCategory = null;
 }
 
-// Gestione credito (temporaneo - per ora hardcoded)
-let userCredit = 0; // Credito disponibile dell'utente
+// Gestione credito
+let userCredit = 0;
 const titleCredit = document.getElementById('titleCredit');
 
 function updateTitleCredit() {
@@ -79,7 +139,7 @@ function updateTitleCredit() {
   setTimeout(() => titleCredit.classList.remove('highlight'), 300);
 }
 
-// Pulsante test per aggiungere credito (solo per GUI testing)
+// Pulsante test per aggiungere credito
 document.getElementById('testCreditBtn').addEventListener('click', () => {
   userCredit += 0.50;
   updateTitleCredit();
@@ -94,7 +154,7 @@ document.getElementById('testCreditBtn').addEventListener('click', () => {
   }
 });
 
-function showCustomize(productName, productPrice) {
+function showCustomize(productName, productPrice, icon) {
   categoriesView.style.display = 'none';
   productsView.style.display = 'none';
   customizeView.style.display = 'flex';
@@ -106,8 +166,20 @@ function showCustomize(productName, productPrice) {
   document.getElementById('selectedProductName').textContent = productName;
   document.getElementById('selectedProductPrice').textContent = productPrice;
 
+  // Aggiorna l'icona nella card
+  const illustration = document.querySelector('.coffee-illustration');
+  if (illustration) {
+    illustration.textContent = icon || currentProductIcon;
+  }
+
   // Nascondi eventuale warning precedente
   document.getElementById('creditWarning').style.display = 'none';
+
+  // Reset customization options
+  sugarLevel = 0;
+  updateSugar();
+  sizeButtons.forEach(b => b.classList.remove('active'));
+  sizeButtons[0].classList.add('active');
 }
 
 // Gestione bottoni size
@@ -244,6 +316,12 @@ function showCompletion() {
   pageTitle.textContent = 'Enjoy!';
   backButton.style.display = 'none';
   currentView = 'completion';
+
+  // Aggiorna l'icona nella schermata di completamento
+  const completionCup = document.querySelector('.completion-cup');
+  if (completionCup) {
+    completionCup.textContent = currentProductIcon;
+  }
 
   // Calcola il resto
   const change = userCredit - currentProductPrice;
