@@ -15,10 +15,10 @@
   --bg-cream: #faf5ef;
   --bg-cream-dark: #f0e8dc;
   --gold: #c8a97e;
-  --gold-light: #ddc5a0;
+  --gold-light: #d4b88c;
   --gold-dark: #a6845a;
-  --text-light: #fff;
-  --text-cream: #f5efe6;
+  --text-light: #e8dcc8;
+  --text-cream: #e0d0b8;
   --text-muted: #9a8a7a;
   --text-dark: #2a1f1a;
   --border-dark: #3a2e26;
@@ -29,7 +29,13 @@
 }
 
 body {
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    'Poppins',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   background: #0d0a08;
 }
 
@@ -40,7 +46,9 @@ body {
   background: var(--bg-dark);
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 0 1px rgba(200,169,126,0.1);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(200, 169, 126, 0.1);
 }
 
 /* Barra superiore */
@@ -108,11 +116,35 @@ body {
 }
 
 .page-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 22px;
+  font-family:
+    'Poppins',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-size: 20px;
   font-weight: 500;
+  font-style: normal;
   margin: 0;
   color: var(--text-cream);
+}
+
+.title-credit {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold);
+  transition: all 0.3s ease;
+}
+
+.title-credit.highlight {
+  transform: translateY(-50%) scale(1.2);
+  color: var(--gold-light);
 }
 
 /* ========== GRIGLIA CATEGORIE ========== */
@@ -128,7 +160,7 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--border-dark);
   border-radius: 16px;
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 500;
   color: var(--text-cream);
   cursor: pointer;
@@ -136,7 +168,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 18px;
   transition: all 0.2s ease;
   padding: 20px;
 }
@@ -160,7 +192,7 @@ body {
 
 .category-box.featured {
   grid-column: 1 / -1;
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 500;
   background: var(--bg-card);
   border: 1px solid var(--border-dark);
@@ -200,7 +232,7 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  padding: 16px;
+  padding: 12px;
   align-content: start;
 }
 
@@ -227,7 +259,7 @@ body {
   background: var(--bg-card-hover);
   border-color: var(--border-gold);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .product-item:active {
@@ -240,18 +272,19 @@ body {
 }
 
 .product-name {
-  font-size: 15px;
+  font-size: 18px;
   color: var(--text-cream);
   font-weight: 500;
   text-align: center;
+  margin-top: 12px;
 }
 
 .product-price {
   font-size: 13px;
-  color: var(--gold);
+  color: var(--text-dark);
   font-weight: 600;
-  background: transparent;
-  border: 1.5px solid var(--gold);
+  background: var(--gold);
+  border: none;
   padding: 5px 14px;
   border-radius: 20px;
 }
@@ -290,7 +323,7 @@ body {
 .coffee-illustration {
   font-size: 64px;
   line-height: 1;
-  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
 }
 
 .product-card-content {
@@ -311,45 +344,49 @@ body {
 .product-card-price {
   font-size: 14px;
   font-weight: 600;
-  background: transparent;
-  border: 1.5px solid var(--gold);
-  color: var(--gold);
+  background: var(--gold);
+  border: none;
+  color: var(--text-dark);
+  margin-top: 4px;
   padding: 5px 18px;
   border-radius: 20px;
 }
 
-/* Info credito */
-.credit-info {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px;
-  margin: 16px 20px 0;
-  background: var(--bg-cream-dark);
-  border: 1.5px solid #d9cfc0;
-  border-radius: 10px;
-}
-
-.credit-label {
-  font-size: 14px;
-  font-weight: 500;
-  color: #8a7a6a;
-}
-
-.credit-value {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text-dark);
-}
-
-.credit-info.insufficient {
+/* Warning credito insufficiente */
+.credit-warning {
+  margin: 12px 20px 0;
+  padding: 10px 16px;
   background: #fef0e0;
-  border-color: var(--orange);
+  border: 1.5px solid var(--orange);
+  border-radius: 10px;
+  text-align: center;
+  animation: fadeInShake 0.4s ease;
 }
 
-.credit-info.insufficient .credit-value {
+.credit-warning-text {
+  font-size: 13px;
+  font-weight: 600;
   color: var(--orange);
+}
+
+@keyframes fadeInShake {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  25% {
+    opacity: 1;
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 
 /* Opzioni customizzazione */
@@ -409,7 +446,7 @@ body {
   background: var(--bg-dark);
   color: var(--gold);
   border-color: var(--bg-dark);
-  box-shadow: 0 4px 12px rgba(26,18,16,0.3);
+  box-shadow: 0 4px 12px rgba(26, 18, 16, 0.3);
 }
 
 /* Slider zucchero */
@@ -492,34 +529,28 @@ body {
 
 /* Pulsante dispense */
 .dispense-button {
-  background: #c0b0a0;
+  background: var(--gold);
   border: none;
   padding: 16px;
   margin: 0 20px 20px;
   font-size: 16px;
   font-weight: 600;
-  color: #fff;
-  cursor: not-allowed;
+  color: var(--text-dark);
+  cursor: pointer;
   border-radius: 14px;
   transition: all 0.3s;
   margin-top: auto;
   letter-spacing: 0.5px;
+  box-shadow: 0 4px 16px rgba(200, 169, 126, 0.4);
 }
 
-.dispense-button.enabled {
-  background: var(--gold);
-  color: var(--text-dark);
-  cursor: pointer;
-  box-shadow: 0 4px 16px rgba(200,169,126,0.4);
-}
-
-.dispense-button.enabled:hover {
+.dispense-button:hover {
   background: var(--gold-dark);
-  color: #fff;
-  box-shadow: 0 6px 20px rgba(200,169,126,0.5);
+  color: var(--text-light);
+  box-shadow: 0 6px 20px rgba(200, 169, 126, 0.5);
 }
 
-.dispense-button.enabled:active {
+.dispense-button:active {
   transform: scale(0.98);
 }
 
@@ -563,7 +594,7 @@ body {
   line-height: 1;
   position: relative;
   z-index: 2;
-  filter: drop-shadow(0 4px 16px rgba(0,0,0,0.4));
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.4));
 }
 
 .cup-fill {
@@ -591,7 +622,7 @@ body {
   padding: 16px 48px;
   font-size: 16px;
   font-weight: 600;
-  color: #fff;
+  color: var(--text-light);
   cursor: pointer;
   border-radius: 14px;
   transition: all 0.2s;
@@ -600,7 +631,7 @@ body {
 
 .stop-button:hover {
   background: var(--red-hover);
-  box-shadow: 0 4px 16px rgba(192,57,43,0.4);
+  box-shadow: 0 4px 16px rgba(192, 57, 43, 0.4);
 }
 
 .stop-button:active {
@@ -612,7 +643,8 @@ body {
 }
 
 @keyframes blink {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
@@ -641,7 +673,7 @@ body {
 .completion-cup {
   font-size: 100px;
   line-height: 1;
-  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.4));
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
 }
 
 .completion-title {
@@ -661,7 +693,7 @@ body {
 }
 
 .change-message {
-  background: rgba(200,169,126,0.15);
+  background: rgba(200, 169, 126, 0.15);
   border: 1.5px solid var(--border-gold);
   padding: 14px 20px;
   border-radius: 12px;
@@ -687,12 +719,12 @@ body {
   transition: all 0.3s;
   margin-top: 8px;
   letter-spacing: 0.5px;
-  box-shadow: 0 4px 16px rgba(200,169,126,0.4);
+  box-shadow: 0 4px 16px rgba(200, 169, 126, 0.4);
 }
 
 .home-button:hover {
   background: var(--gold-dark);
-  color: #fff;
+  color: var(--text-light);
 }
 
 .home-button:active {

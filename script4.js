@@ -69,16 +69,28 @@ function showCategories() {
 
 // Gestione credito (temporaneo - per ora hardcoded)
 let userCredit = 0; // Credito disponibile dell'utente
+const titleCredit = document.getElementById('titleCredit');
+
+function updateTitleCredit() {
+  titleCredit.textContent = `€${userCredit.toFixed(2)}`;
+
+  // Breve animazione di feedback
+  titleCredit.classList.add('highlight');
+  setTimeout(() => titleCredit.classList.remove('highlight'), 300);
+}
 
 // Pulsante test per aggiungere credito (solo per GUI testing)
 document.getElementById('testCreditBtn').addEventListener('click', () => {
   userCredit += 0.50;
-  console.log(`Credito aggiunto: ${userCredit.toFixed(2)}€`);
+  updateTitleCredit();
 
-  // Se siamo nella pagina customize, aggiorna il display
+  // Se siamo nella pagina customize, controlla se il warning va nascosto
   if (currentView === 'customize') {
-    const currentPrice = document.getElementById('selectedProductPrice').textContent;
-    updateCreditDisplay(currentPrice);
+    const priceText = document.getElementById('selectedProductPrice').textContent;
+    const priceValue = parseFloat(priceText.replace('€', ''));
+    if (userCredit >= priceValue) {
+      document.getElementById('creditWarning').style.display = 'none';
+    }
   }
 });
 
@@ -94,31 +106,8 @@ function showCustomize(productName, productPrice) {
   document.getElementById('selectedProductName').textContent = productName;
   document.getElementById('selectedProductPrice').textContent = productPrice;
 
-  // Aggiorna info credito
-  updateCreditDisplay(productPrice);
-}
-
-function updateCreditDisplay(productPrice) {
-  const creditValueElement = document.getElementById('creditValue');
-  const creditInfoElement = document.querySelector('.credit-info');
-  const dispenseButton = document.getElementById('dispenseButton');
-
-  // Rimuovi il simbolo € dal prezzo per confrontare
-  const priceValue = parseFloat(productPrice.replace('€', ''));
-
-  // Aggiorna il testo
-  creditValueElement.textContent = `${userCredit.toFixed(2)}/${priceValue.toFixed(2)}€`;
-
-  // Aggiungi/rimuovi classe di credito insufficiente e gestisci stato bottone
-  if (userCredit < priceValue) {
-    creditInfoElement.classList.add('insufficient');
-    dispenseButton.classList.remove('enabled');
-    dispenseButton.disabled = true;
-  } else {
-    creditInfoElement.classList.remove('insufficient');
-    dispenseButton.classList.add('enabled');
-    dispenseButton.disabled = false;
-  }
+  // Nascondi eventuale warning precedente
+  document.getElementById('creditWarning').style.display = 'none';
 }
 
 // Gestione bottoni size
@@ -167,9 +156,21 @@ sugarPlus.addEventListener('click', () => {
 // Inizializza slider
 updateSugar();
 
-// Pulsante dispense - avvia erogazione
+// Pulsante dispense - avvia erogazione o mostra warning
 document.getElementById('dispenseButton').addEventListener('click', () => {
-  if (!document.getElementById('dispenseButton').disabled) {
+  const priceText = document.getElementById('selectedProductPrice').textContent;
+  const priceValue = parseFloat(priceText.replace('€', ''));
+
+  if (userCredit < priceValue) {
+    // Credito insufficiente: mostra warning
+    const warning = document.getElementById('creditWarning');
+    const warningText = document.getElementById('creditWarningText');
+    warningText.textContent = `Insufficient credit: €${userCredit.toFixed(2)} / €${priceValue.toFixed(2)}`;
+    warning.style.display = 'none';
+    // Force reflow per ri-triggerare l'animazione
+    void warning.offsetWidth;
+    warning.style.display = 'block';
+  } else {
     startDispensing();
   }
 });
@@ -262,6 +263,7 @@ function showCompletion() {
   setTimeout(() => {
     userCredit = 0;
     currentProductPrice = 0;
+    updateTitleCredit();
     showCategories();
   }, 5000);
 }
@@ -270,5 +272,6 @@ function showCompletion() {
 document.getElementById('homeButton').addEventListener('click', () => {
   userCredit = 0;
   currentProductPrice = 0;
+  updateTitleCredit();
   showCategories();
 });
