@@ -343,6 +343,7 @@ body {
   font-weight: 600;
   margin: 0;
   color: var(--text-cream);
+  text-align: center;
 }
 
 .product-card-price {
